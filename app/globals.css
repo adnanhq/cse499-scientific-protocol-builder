@@ -1,26 +1,577 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+
+  /* EmpiFit — Refined premium dark system */
+  --background: #050505;
+  --background-elevated: #0A0B0E;
+  --foreground: #f0f2f8;
+
+  --muted: #9ca3af;
+  --muted-2: #6b7280;
+
+  --card: rgba(255, 255, 255, 0.025);
+  --card-2: rgba(255, 255, 255, 0.045);
+  --card-hover: rgba(255, 255, 255, 0.065);
+  --border: rgba(255, 255, 255, 0.08);
+  --border-2: rgba(255, 255, 255, 0.14);
+
+  /* Core accent colors */
+  --accent: #CBFF00;
+  --accent-2: #818CF8;
+  --accent-glow: rgba(203, 255, 0, 0.5);
+  --accent-2-glow: rgba(129, 140, 248, 0.5);
+
+  /* Warm accent for emphasis */
+  --accent-warm: #f59e0b;
+  --accent-warm-glow: rgba(245, 158, 11, 0.4);
+
+  /* Status colors */
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --error: #ef4444;
+
+  /* Gradient stops */
+  --gradient-start: #818CF8;
+  --gradient-mid: #CBFF00;
+  --gradient-end: #2DD4BF;
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-background-elevated: var(--background-elevated);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-muted: var(--muted);
+  --color-muted-2: var(--muted-2);
+  --color-card: var(--card);
+  --color-card-2: var(--card-2);
+  --color-card-hover: var(--card-hover);
+  --color-border: var(--border);
+  --color-border-2: var(--border-2);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-accent-glow: var(--accent-glow);
+  --color-accent-2-glow: var(--accent-2-glow);
+  --color-accent-warm: var(--accent-warm);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-error: var(--error);
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-instrument), ui-serif, Georgia, serif;
+  --font-mono: var(--font-mono), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  height: 100%;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+}
+
+/* Headline typography with Instrument Serif */
+.font-headline {
+  font-family: var(--font-serif);
+}
+
+::selection {
+  background: color-mix(in oklab, var(--accent) 35%, transparent);
+  color: var(--foreground);
+}
+
+:focus-visible {
+  outline: 2px solid color-mix(in oklab, var(--accent-2) 70%, white);
+  outline-offset: 3px;
+}
+
+/* Smooth scroll behavior */
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:focus-within {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ================================
+   ANIMATION KEYFRAMES
+   ================================ */
+
+/* Float animation - gentle bobbing */
+@keyframes ef-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -12px, 0);
+  }
+}
+
+/* Shimmer effect for buttons */
+@keyframes ef-shimmer {
+  0% {
+    transform: translate3d(-100%, 0, 0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.8;
+  }
+  80% {
+    opacity: 0.3;
+  }
+  100% {
+    transform: translate3d(200%, 0, 0);
+    opacity: 0;
+  }
+}
+
+/* Dash animation for SVG paths */
+@keyframes ef-dash {
+  to {
+    stroke-dashoffset: -260;
+  }
+}
+
+/* Pulse glow effect */
+@keyframes ef-pulse {
+  0%, 100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+/* Scanning effect */
+@keyframes ef-scan {
+  0% {
+    transform: translate3d(0, -100%, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: translate3d(0, 100%, 0);
+    opacity: 0;
+  }
+}
+
+/* Caret blink for typing effect */
+@keyframes ef-caret {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+/* Fade up entrance */
+@keyframes ef-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Fade in */
+@keyframes ef-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Scale up entrance */
+@keyframes ef-scale-up {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Gradient rotation for borders */
+@keyframes ef-gradient-rotate {
+  0% {
+    --gradient-angle: 0deg;
+  }
+  100% {
+    --gradient-angle: 360deg;
+  }
+}
+
+/* Orb drift - slow floating movement */
+@keyframes ef-orb-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  25% {
+    transform: translate3d(30px, -20px, 0) scale(1.02);
+  }
+  50% {
+    transform: translate3d(-20px, 15px, 0) scale(0.98);
+  }
+  75% {
+    transform: translate3d(15px, 25px, 0) scale(1.01);
+  }
+}
+
+/* Orb drift secondary - different timing */
+@keyframes ef-orb-drift-2 {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(-35px, 25px, 0) scale(1.03);
+  }
+  66% {
+    transform: translate3d(25px, -30px, 0) scale(0.97);
+  }
+}
+
+/* Glow pulse */
+@keyframes ef-glow-pulse {
+  0%, 100% {
+    opacity: 0.4;
+    filter: blur(60px);
+  }
+  50% {
+    opacity: 0.7;
+    filter: blur(80px);
+  }
+}
+
+/* Grid fade in */
+@keyframes ef-grid-fade {
+  0%, 100% {
+    opacity: 0.03;
+  }
+  50% {
+    opacity: 0.06;
+  }
+}
+
+/* Text gradient animation */
+@keyframes ef-text-gradient {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Spin slow */
+@keyframes ef-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Line draw */
+@keyframes ef-line-draw {
+  from {
+    stroke-dashoffset: 1000;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Progress glow */
+@keyframes ef-progress-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(129, 140, 248, 0.3), 0 0 40px rgba(203, 255, 0, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(129, 140, 248, 0.5), 0 0 60px rgba(203, 255, 0, 0.35);
+  }
+}
+
+/* Ripple effect */
+@keyframes ef-ripple {
+  0% {
+    transform: scale(0);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+/* ================================
+   UTILITY CLASSES
+   ================================ */
+
+/* Noise overlay utility */
+.ef-noise {
+  position: relative;
+  isolation: isolate;
+}
+
+.ef-noise::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}
+
+/* Animated gradient text */
+.ef-gradient-text {
+  background: linear-gradient(
+    135deg,
+    var(--gradient-start) 0%,
+    var(--gradient-mid) 50%,
+    var(--gradient-end) 100%
+  );
+  background-size: 200% 200%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: ef-text-gradient 8s ease-in-out infinite;
+}
+
+/* Static gradient text */
+.ef-gradient-text-static {
+  background: linear-gradient(
+    135deg,
+    var(--gradient-start) 0%,
+    var(--gradient-mid) 50%,
+    var(--gradient-end) 100%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* Glow effect on hover */
+.ef-glow-hover {
+  transition: box-shadow 0.4s ease, transform 0.3s ease;
+}
+
+.ef-glow-hover:hover {
+  box-shadow: 
+    0 0 30px rgba(203, 255, 0, 0.15),
+    0 0 60px rgba(129, 140, 248, 0.1),
+    0 20px 60px -20px rgba(203, 255, 0, 0.25);
+}
+
+/* Card with animated border gradient */
+.ef-card-glow {
+  position: relative;
+  background: var(--card);
+  border-radius: 24px;
+  overflow: hidden;
+}
+
+.ef-card-glow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(129, 140, 248, 0.3),
+    rgba(203, 255, 0, 0.2),
+    rgba(45, 212, 191, 0.2)
+  );
+  mask: 
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Prismatic edge highlight */
+.ef-prismatic {
+  position: relative;
+}
+
+.ef-prismatic::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(129, 140, 248, 0.5),
+    rgba(203, 255, 0, 0.5),
+    rgba(45, 212, 191, 0.4),
+    transparent
+  );
+  opacity: 0.6;
+}
+
+/* Magnetic button base */
+.ef-magnetic {
+  transition: transform 0.2s cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+/* Glass card effect */
+.ef-glass {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.ef-glass-strong {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Scroll progress bar */
+.ef-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent-2), var(--accent), var(--gradient-end));
+  transform-origin: left;
+  z-index: 100;
+}
+
+/* Section divider */
+.ef-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.1),
+    rgba(203, 255, 0, 0.3),
+    rgba(129, 140, 248, 0.3),
+    rgba(255, 255, 255, 0.1),
+    transparent
+  );
+}
+
+/* Animate on scroll helper */
+.ef-animate-on-scroll {
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.ef-animate-on-scroll.ef-visible {
+  animation: ef-fade-up 0.7s ease forwards;
+}
+
+/* Stagger children animations */
+.ef-stagger > * {
+  opacity: 0;
+}
+
+.ef-stagger.ef-visible > *:nth-child(1) { animation: ef-fade-up 0.5s ease 0.1s forwards; }
+.ef-stagger.ef-visible > *:nth-child(2) { animation: ef-fade-up 0.5s ease 0.2s forwards; }
+.ef-stagger.ef-visible > *:nth-child(3) { animation: ef-fade-up 0.5s ease 0.3s forwards; }
+.ef-stagger.ef-visible > *:nth-child(4) { animation: ef-fade-up 0.5s ease 0.4s forwards; }
+.ef-stagger.ef-visible > *:nth-child(5) { animation: ef-fade-up 0.5s ease 0.5s forwards; }
+.ef-stagger.ef-visible > *:nth-child(6) { animation: ef-fade-up 0.5s ease 0.6s forwards; }
+
+/* Button shine effect */
+.ef-btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.ef-btn-shine::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    45deg,
+    transparent 40%,
+    rgba(255, 255, 255, 0.15) 50%,
+    transparent 60%
+  );
+  transform: translateX(-100%);
+  transition: transform 0.6s ease;
+}
+
+.ef-btn-shine:hover::before {
+  transform: translateX(100%);
+}
+
+/* Floating element */
+.ef-floating {
+  animation: ef-float 6s ease-in-out infinite;
+}
+
+/* Perspective container for 3D effects */
+.ef-perspective {
+  perspective: 1000px;
+  perspective-origin: center;
+}
+
+/* 3D card tilt base */
+.ef-tilt {
+  transform-style: preserve-3d;
+  transition: transform 0.3s ease;
+}
+
+/* Radial glow behind elements */
+.ef-radial-glow {
+  position: relative;
+}
+
+.ef-radial-glow::before {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  background: radial-gradient(
+    circle at center,
+    rgba(203, 255, 0, 0.15) 0%,
+    transparent 60%
+  );
+  z-index: -1;
+  pointer-events: none;
+  animation: ef-glow-pulse 4s ease-in-out infinite;
 }
